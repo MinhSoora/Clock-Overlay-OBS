@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Đang chuyển hướng...</title>
+<style>
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #0f0f0f;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+.container {
+    width: 90%;
+    max-width: 700px;
+    text-align: center;
+}
+video {
+    width: 100%;
+    border-radius: 12px;
+    background: #000;
+}
+h2 { margin-top: 22px; }
+p { color: #aaa; }
+button {
+    margin-top: 15px;
+    padding: 13px 25px;
+    border: none;
+    border-radius: 8px;
+    background: #fff;
+    color: #111;
+    font-weight: bold;
+    cursor: pointer;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Video thông báo chưa hoàn thành -->
+    <video autoplay muted loop playsinline>
+        <source src="unfinished.mp4" type="video/mp4">
+    </video>
+
+    <h2>Video chưa hoàn thành!</h2>
+    <p>Bạn đang được chuẩn bị chuyển hướng...</p>
+    <p>Tự động chuyển sau <span id="countdown">5</span> giây.</p>
+
+    <button onclick="redirect()">Chuyển hướng ngay</button>
+</div>
+
+<script>
+// CẤU HÌNH
+const TARGET_URL = "https://example.com";
+const DELAY = 5; // Số giây chờ
+
+let remaining = DELAY;
+const countdown = document.getElementById("countdown");
+
+function redirect() {
+    window.location.replace(TARGET_URL);
+}
+
+countdown.textContent = remaining;
+
+const timer = setInterval(() => {
+    remaining--;
+    countdown.textContent = remaining;
+
+    if (remaining <= 0) {
+        clearInterval(timer);
+        redirect();
+    }
+}, 1000);
+</script>
+
+</body>
+</html>
